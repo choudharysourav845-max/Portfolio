@@ -93,13 +93,6 @@ const projects = [
     title: "Landing Page",
     category: "Responsive Website",
     image: landingPageImage,
-    link: "#projects",
-  },
-  {
-    id: "07",
-    title: "CoolAirX",
-    category: "Website",
-    image: landingPageImage,
     link: "https://coolairx.netlify.app/",
   },
 ];
