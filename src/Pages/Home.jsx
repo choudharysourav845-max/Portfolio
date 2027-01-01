@@ -168,8 +168,8 @@ export default function Hero() {
     const animate = () => {
       frame = null;
 
-      currentX += (targetX - currentX) * 0.07;
-      currentY += (targetY - currentY) * 0.07;
+      currentX += (targetX - currentX) * 0.055;
+      currentY += (targetY - currentY) * 0.055;
 
       if (
         Math.hypot(

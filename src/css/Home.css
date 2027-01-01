@@ -881,12 +881,14 @@ a {
     padding: 15px 22px 15px 20px;
     min-height: 0;
     container-type: inline-size;
+    --luxury-project-inset: 20px;
 }
 
 /* Projects Vertical Marquee */
 
 .luxury-project-marquee {
     position: relative;
+    --luxury-project-card-width: min(100%, max(180px, calc((100svh - 345px) * 0.7667)));
     height: max(
         0px,
         min(calc(130.5cqi + 32px), calc(100svh - 313px), 820px)
@@ -918,7 +920,7 @@ a {
     display: flex;
     flex-direction: column;
 
-    animation: luxuryProjectScroll 34s linear infinite;
+    animation: luxuryProjectScroll 42s linear infinite;
 }
 
 .luxury-project-group {
@@ -954,7 +956,7 @@ a {
 .luxury-project-card {
     position: relative;
     display: block;
-    width: min(100%, max(180px, calc((100svh - 345px) * 0.7667)));
+    width: var(--luxury-project-card-width);
     height: auto;
     aspect-ratio: 2.3 / 1;
     margin-inline: 0;
@@ -1074,7 +1076,11 @@ a {
 
 .luxury-slider-indicator {
     position: absolute;
-    right: 0;
+    left: calc(
+        var(--luxury-project-inset) +
+        min(100cqi, max(180px, calc((100svh - 345px) * 0.7667))) +
+        20px
+    );
     top: 65px;
     bottom: 55px;
 
@@ -1111,7 +1117,11 @@ a {
 .luxury-pause-button {
     display: grid;
     place-items: center;
-    margin: 10px 0 0 auto;
+    position: relative;
+    left: calc(
+        min(100cqi, max(180px, calc((100svh - 345px) * 0.7667))) - 38px
+    );
+    margin: 10px 0 0;
 
     width: 38px;
     height: 38px;
@@ -1348,6 +1358,7 @@ a {
     .luxury-projects {
         padding-left: 10px;
         padding-right: 15px;
+        --luxury-project-inset: 10px;
     }
 
     .luxury-expertise-item svg {
@@ -1443,6 +1454,12 @@ a {
 
     .luxury-slider-indicator {
         display: none;
+    }
+
+    .luxury-pause-button {
+        position: static;
+        left: auto;
+        margin: 10px 0 0 auto;
     }
 
     .luxury-hero.motion-paused .luxury-project-marquee,
