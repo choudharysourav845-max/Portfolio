@@ -542,11 +542,6 @@ export default function Hero() {
         {/* CENTER SECTION */}
         <div className="luxury-visual">
 
-          <div className="luxury-tech-heading">
-            TECHNOLOGIES
-            <span />
-          </div>
-
           <p className="luxury-sr-only">
             {technologies
               .map((technology) => technology.name)

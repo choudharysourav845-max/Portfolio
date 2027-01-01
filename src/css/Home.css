@@ -569,30 +569,6 @@ a {
     isolation: isolate;
 }
 
-/* Technology Heading */
-
-.luxury-tech-heading {
-    position: absolute;
-    top: 35px;
-    left: 3%;
-    z-index: 4;
-
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    color: var(--accent);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-}
-
-.luxury-tech-heading span {
-    width: 25px;
-    height: 1px;
-    background: var(--accent);
-}
-
 .luxury-sr-only {
     position: absolute;
     width: 1px;
@@ -608,7 +584,7 @@ a {
 
 .luxury-tech-marquee {
     position: absolute;
-    top: 75px;
+    top: 35px;
     bottom: 35px;
     left: 0;
     width: 100%;
@@ -1526,12 +1502,8 @@ a {
         max-width: 390px;
     }
 
-    .luxury-tech-heading {
-        top: 15px;
-    }
-
     .luxury-tech-marquee {
-        top: 50px;
+        top: 15px;
     }
 
     .luxury-tech-item {
