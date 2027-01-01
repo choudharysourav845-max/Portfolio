@@ -657,11 +657,6 @@ export default function Hero() {
           aria-label="Selected projects"
         >
 
-          <div className="luxury-projects-heading">
-            <span>SELECTED PROJECTS</span>
-            <span className="luxury-small-line" />
-          </div>
-
           {/* Projects Marquee */}
           <div
             className="luxury-project-marquee"

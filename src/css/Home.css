@@ -883,28 +883,6 @@ a {
     container-type: inline-size;
 }
 
-.luxury-projects-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-left: 1px;
-    margin-bottom: 24px;
-}
-
-.luxury-projects-heading > span:first-child {
-    color: var(--accent);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-    white-space: nowrap;
-}
-
-.luxury-small-line {
-    width: 28px;
-    height: 1px;
-    background: var(--accent);
-}
-
 /* Projects Vertical Marquee */
 
 .luxury-project-marquee {
