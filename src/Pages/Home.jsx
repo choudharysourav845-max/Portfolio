@@ -105,6 +105,27 @@ const navLinks = [
   "Contact",
 ];
 
+const moveTalkButton = (event) => {
+  if (
+    event.pointerType === "touch" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  ) return;
+
+  const button = event.currentTarget;
+  const bounds = button.getBoundingClientRect();
+  const offsetX = ((event.clientX - bounds.left - bounds.width / 2) / (bounds.width / 2)) * 7;
+  const offsetY = ((event.clientY - bounds.top - bounds.height / 2) / (bounds.height / 2)) * 7;
+
+  button.style.setProperty("--magnetic-x", `${Math.max(-7, Math.min(7, offsetX))}px`);
+  button.style.setProperty("--magnetic-y", `${Math.max(-7, Math.min(7, offsetY))}px`);
+};
+
+const resetTalkButton = (event) => {
+  event.currentTarget.style.setProperty("--magnetic-x", "0px");
+  event.currentTarget.style.setProperty("--magnetic-y", "0px");
+};
+
 export default function Hero() {
   const heroRef = useRef(null);
   const spotlightRef = useRef(null);
@@ -431,9 +452,14 @@ export default function Hero() {
         <a
           href="#contact"
           className="luxury-nav-button"
+          onPointerMove={moveTalkButton}
+          onPointerLeave={resetTalkButton}
         >
-          Let's Talk
-          <FiArrowUpRight />
+          <span>Let's Talk</span>
+          <span className="luxury-arrow-swap" aria-hidden="true">
+            <FiArrowUpRight />
+            <FiArrowUpRight />
+          </span>
         </a>
 
         <button
@@ -492,16 +518,25 @@ export default function Hero() {
               href="#projects"
               className="luxury-primary-button"
             >
-              Explore Projects
-              <FiArrowUpRight />
+              <span className="luxury-button-label">Explore Projects</span>
+              <span className="luxury-arrow-swap" aria-hidden="true">
+                <FiArrowUpRight />
+                <FiArrowUpRight />
+              </span>
             </a>
 
             <a
               href="#contact"
               className="luxury-outline-button"
             >
-              Get in Touch
-              <FiArrowRight />
+              <span className="luxury-text-reveal">
+                <span>Get in Touch</span>
+                <span aria-hidden="true">Get in Touch</span>
+              </span>
+              <span className="luxury-arrow-swap" aria-hidden="true">
+                <FiArrowRight />
+                <FiArrowRight />
+              </span>
             </a>
 
           </div>
@@ -667,7 +702,10 @@ export default function Hero() {
                       </div>
 
                       <span className="luxury-project-arrow">
-                        <FiArrowUpRight />
+                        <span className="luxury-arrow-swap" aria-hidden="true">
+                          <FiArrowUpRight />
+                          <FiArrowUpRight />
+                        </span>
                       </span>
                     </a>
 
