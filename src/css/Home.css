@@ -899,15 +899,15 @@ a {
     mask-image: linear-gradient(
         to bottom,
         transparent,
-        black 5%,
-        black 95%,
+        black 3%,
+        black 97%,
         transparent
     );
     -webkit-mask-image: linear-gradient(
         to bottom,
         transparent,
-        black 5%,
-        black 95%,
+        black 3%,
+        black 97%,
         transparent
     );
 }
@@ -1218,8 +1218,9 @@ a {
 
 @keyframes luxuryPulse {
     50% {
-        opacity: 0.68;
-        box-shadow: 0 0 10px rgba(101, 184, 145, 0.28);
+        opacity: 0.82;
+        transform: scale(1.06);
+        box-shadow: 0 0 9px rgba(101, 184, 145, 0.24);
     }
 }
 

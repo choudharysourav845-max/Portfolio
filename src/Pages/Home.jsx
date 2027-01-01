@@ -689,6 +689,8 @@ export default function Hero() {
                           className="luxury-project-image"
                           src={project.image}
                           alt=""
+                          loading="lazy"
+                          decoding="async"
                         />
                       </span>
 
