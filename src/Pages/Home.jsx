@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   FiArrowUpRight,
   FiArrowRight,
-  FiArrowDown,
   FiPause,
   FiPlay,
   FiMenu,
@@ -731,24 +730,6 @@ export default function Hero() {
         </aside>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="luxury-bottom">
-
-        <div className="luxury-availability">
-          <span />
-          AVAILABLE FOR WORK
-        </div>
-
-        <a href="#about" className="luxury-scroll">
-          SCROLL TO EXPLORE
-          <FiArrowDown />
-        </a>
-
-        <span className="luxury-location">
-          BASED IN INDIA
-        </span>
-
-      </div>
     </section>
   );
 }
