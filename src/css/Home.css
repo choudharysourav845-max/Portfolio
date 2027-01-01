@@ -682,7 +682,7 @@ a {
 
 .luxury-tech-marquee {
     position: absolute;
-    top: 35px;
+    top: 75px;
     bottom: 35px;
     left: 0;
     width: 100%;
@@ -887,6 +887,7 @@ a {
     display: flex;
     align-items: center;
     gap: 12px;
+    padding-left: 1px;
     margin-bottom: 24px;
 }
 
@@ -918,15 +919,15 @@ a {
     mask-image: linear-gradient(
         to bottom,
         transparent,
-        black 9%,
-        black 91%,
+        black 5%,
+        black 95%,
         transparent
     );
     -webkit-mask-image: linear-gradient(
         to bottom,
         transparent,
-        black 9%,
-        black 91%,
+        black 5%,
+        black 95%,
         transparent
     );
 }
@@ -945,8 +946,8 @@ a {
 .luxury-project-group {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding-bottom: 14px;
+    gap: 16px;
+    padding-bottom: 16px;
 }
 
 @keyframes luxuryProjectScroll {
@@ -978,7 +979,7 @@ a {
     width: min(100%, max(180px, calc((100svh - 345px) * 0.7667)));
     height: auto;
     aspect-ratio: 2.3 / 1;
-    margin-inline: auto;
+    margin-inline: 0;
     overflow: hidden;
 
     border: 1px solid rgba(216, 157, 118, 0.2);
@@ -1018,7 +1019,7 @@ a {
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .luxury-project-image-frame {
@@ -1047,7 +1048,7 @@ a {
     transform: translateY(12px);
     transition:
         opacity 350ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .luxury-project-title {
@@ -1061,14 +1062,18 @@ a {
 
 .luxury-project-arrow {
     display: grid;
-    flex: 0 0 36px;
+    flex: 0 0 44px;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     overflow: hidden;
     border-radius: 50%;
     background: var(--accent);
     color: var(--black);
+}
+
+.luxury-project-arrow .luxury-arrow-swap svg {
+    transition-duration: 350ms;
 }
 
 .luxury-project-card:is(:hover, :focus-visible)::before {
@@ -1076,7 +1081,7 @@ a {
 }
 
 .luxury-project-card:is(:hover, :focus-visible) .luxury-project-image {
-    transform: scale(1.04);
+    transform: scale(1.03);
 }
 
 .luxury-project-card:is(:hover, :focus-visible) .luxury-project-title,
@@ -1427,15 +1432,15 @@ a {
         mask-image: linear-gradient(
             to right,
             transparent,
-            black 7%,
-            black 93%,
+            black 5%,
+            black 95%,
             transparent
         );
         -webkit-mask-image: linear-gradient(
             to right,
             transparent,
-            black 7%,
-            black 93%,
+            black 5%,
+            black 95%,
             transparent
         );
     }
@@ -1588,7 +1593,7 @@ a {
     }
 
     .luxury-tech-marquee {
-        top: 15px;
+        top: 50px;
     }
 
     .luxury-tech-item {
