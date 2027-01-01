@@ -638,8 +638,6 @@ export default function Hero() {
 
           </div>
 
-          <div className="luxury-image-fade" />
-
         </div>
 
         {/* RIGHT PROJECTS */}

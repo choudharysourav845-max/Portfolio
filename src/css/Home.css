@@ -44,6 +44,23 @@ a {
     color: var(--white);
 }
 
+.luxury-hero::after {
+    position: absolute;
+    z-index: 5;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: clamp(80px, 12vh, 132px);
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(11, 11, 11, 0) 0%,
+        rgba(11, 11, 11, 0.22) 48%,
+        #0b0b0b 100%
+    );
+}
+
 /* ============================
    ANIMATED BACKGROUND
 ============================ */
@@ -848,23 +865,6 @@ a {
     transform:
         translateX(-50%)
         scale(1);
-}
-
-.luxury-image-fade {
-    position: absolute;
-    bottom: 0;
-    left: -10%;
-    width: 120%;
-    height: 70px;
-
-    background: linear-gradient(
-        to top,
-        rgba(11, 11, 11, 0.72),
-        transparent
-    );
-
-    z-index: 4;
-    pointer-events: none;
 }
 
 /* ============================
