@@ -658,11 +658,13 @@ export default function Hero() {
                         group === 1 ? -1 : undefined
                       }
                     >
-                      <img
-                        className="luxury-project-image"
-                        src={project.image}
-                        alt={`${project.title} project preview`}
-                      />
+                      <span className="luxury-project-image-frame">
+                        <img
+                          className="luxury-project-image"
+                          src={project.image}
+                          alt={`${project.title} project preview`}
+                        />
+                      </span>
 
                       <div className="luxury-project-info">
                         <h3>{project.title}</h3>

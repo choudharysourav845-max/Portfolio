@@ -58,19 +58,19 @@ a {
     background:
         radial-gradient(
             ellipse at 62% 55%,
-            #694a388a 0%,
+            #60463378 0%,
             transparent 57%
         ),
         radial-gradient(
             ellipse at 95% 100%,
-            #543b2e50,
+            #4a352d40,
             transparent 45%
         ),
         linear-gradient(
             120deg,
-            #0b0b0b 10%,
-            #291e19 55%,
-            #0b0b0b 100%
+            #090908 10%,
+            #241916 55%,
+            #090908 100%
         );
 }
 
@@ -89,8 +89,8 @@ a {
 
     background: radial-gradient(
         circle,
-        rgba(216, 157, 118, 0.18) 0%,
-        rgba(84, 59, 46, 0.18) 30%,
+        rgba(216, 157, 118, 0.13) 0%,
+        rgba(84, 59, 46, 0.13) 30%,
         transparent 68%
     );
 
@@ -297,9 +297,9 @@ a {
     text-decoration: none;
 
     transition:
-        background-color 220ms ease,
-        border-color 220ms ease,
-        color 220ms ease;
+        background-color 280ms ease,
+        border-color 280ms ease,
+        color 280ms ease;
 }
 
 .luxury-nav-button:hover {
@@ -311,7 +311,7 @@ a {
 .luxury-primary-button svg,
 .luxury-outline-button svg,
 .luxury-scroll svg {
-    transition: transform 220ms ease;
+    transition: transform 280ms ease;
 }
 
 .luxury-nav-button:hover svg,
@@ -484,10 +484,10 @@ a {
     text-decoration: none;
 
     transition:
-        background-color 220ms ease,
-        color 220ms ease,
-        border-color 220ms ease,
-        box-shadow 220ms ease;
+        background-color 280ms ease,
+        color 280ms ease,
+        border-color 280ms ease,
+        box-shadow 280ms ease;
 }
 
 .luxury-primary-button {
@@ -915,7 +915,7 @@ a {
 }
 
 .luxury-project-card:hover {
-    border-color: #d89d7690;
+    border-color: #d89d7670;
 
     background: linear-gradient(
         125deg,
@@ -930,14 +930,30 @@ a {
 
 .luxury-project-image {
     display: block;
-    width: 155px;
-    height: 95px;
-    flex: 0 0 155px;
-    flex-shrink: 0;
-    border: 1px solid rgba(216, 157, 118, 0.2);
-    border-radius: 8px;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: top center;
+    transition: transform 300ms ease;
+}
+
+.luxury-project-image-frame {
+    display: block;
+    flex: 0 0 155px;
+    width: 155px;
+    height: 95px;
+    overflow: hidden;
+    border: 1px solid rgba(216, 157, 118, 0.2);
+    border-radius: 8px;
+    transition: border-color 280ms ease;
+}
+
+.luxury-project-card:hover .luxury-project-image {
+    transform: scale(1.045);
+}
+
+.luxury-project-card:hover .luxury-project-image-frame {
+    border-color: rgba(216, 157, 118, 0.56);
 }
 
 /* Project Information */
@@ -950,13 +966,13 @@ a {
 .luxury-project-info h3 {
     margin: 0 0 5px;
     color: var(--white);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 800;
 }
 
 .luxury-project-info p {
     margin: 0;
-    color: #cec0b6;
+    color: #d4c8be;
     font-size: 12px;
     line-height: 1.5;
 }
@@ -979,10 +995,10 @@ a {
     font-size: 17px;
 
     transition:
-        background-color 220ms ease,
-        border-color 220ms ease,
-        color 220ms ease,
-        transform 220ms ease;
+        background-color 280ms ease,
+        border-color 280ms ease,
+        color 280ms ease,
+        transform 280ms ease;
 }
 
 .luxury-project-card:hover .luxury-project-arrow {
@@ -1050,10 +1066,10 @@ a {
     cursor: pointer;
 
     transition:
-        color 220ms ease,
-        border-color 220ms ease,
-        background-color 220ms ease,
-        box-shadow 220ms ease;
+        color 280ms ease,
+        border-color 280ms ease,
+        background-color 280ms ease,
+        box-shadow 280ms ease;
 }
 
 .luxury-pause-button:hover {
@@ -1154,9 +1170,9 @@ a {
     text-decoration: none;
 
     transition:
-        background 180ms ease,
-        border-color 180ms ease,
-        transform 180ms ease;
+        background 280ms ease,
+        border-color 280ms ease,
+        transform 280ms ease;
 }
 
 .luxury-scroll:hover {
@@ -1248,7 +1264,7 @@ a {
     }
 
     .luxury-project-info h3 {
-        font-size: 13px;
+        font-size: 16px;
     }
 }
 
@@ -1283,7 +1299,7 @@ a {
         min-height: 110px;
     }
 
-    .luxury-project-image {
+    .luxury-project-image-frame {
         width: clamp(120px, 13vw, 155px);
         height: auto;
         flex-basis: clamp(120px, 13vw, 155px);
@@ -1375,7 +1391,7 @@ a {
         padding: 9px 12px;
     }
 
-    .luxury-project-image {
+    .luxury-project-image-frame {
         width: 120px;
         height: 75px;
         flex-basis: 120px;
@@ -1531,7 +1547,7 @@ a {
         min-width: min(300px, 86vw);
     }
 
-    .luxury-project-image {
+    .luxury-project-image-frame {
         width: 100px;
         height: 63px;
         flex-basis: 100px;
