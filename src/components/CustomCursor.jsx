@@ -6,23 +6,25 @@ const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 export default function CustomCursor() {
   const cursorRef = useRef(null);
-  const pointerRef = useRef(null);
+  const crosshairRef = useRef(null);
   const ringRef = useRef(null);
   const rippleRef = useRef(null);
-  const particlesRef = useRef([]);
+  const trailPathRef = useRef(null);
+  const trailGradientRef = useRef(null);
 
   useEffect(() => {
     const cursor = cursorRef.current;
-    const pointer = pointerRef.current;
+    const crosshair = crosshairRef.current;
     const ring = ringRef.current;
     const ripple = rippleRef.current;
-    const particles = particlesRef.current;
-    if (!cursor || !pointer || !ring || !ripple) return undefined;
+    const trailPath = trailPathRef.current;
+    const trailGradient = trailGradientRef.current;
+    if (!cursor || !crosshair || !ring || !ripple || !trailPath || !trailGradient) return undefined;
 
     const finePointer = window.matchMedia("(any-hover: hover) and (any-pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const root = document.documentElement;
-    const trail = particles.map(() => ({ x: 0, y: 0 }));
+    const trail = [];
     let enabled = false;
     let visible = false;
     let hasPointer = false;
@@ -68,34 +70,115 @@ export default function CustomCursor() {
       if (project) return { element: project, type: "project" };
       const drag = target.closest("[draggable='true'], [data-cursor-drag]");
       if (drag) return { element: drag, type: "drag" };
-      const button = target.closest("button, [role='button']");
+      const button = target.closest(
+        "button, [role='button'], .luxury-primary-button, .luxury-outline-button, .luxury-nav-button",
+      );
       if (button) return { element: button, type: "button" };
       const link = target.closest("a");
       return link ? { element: link, type: "link" } : null;
     };
 
+    const addTrailSegment = (fromX, fromY, toX, toY) => {
+      const distance = Math.hypot(toX - fromX, toY - fromY);
+      if (distance < 0.7) return;
+      const steps = Math.max(1, Math.ceil(distance / 5));
+      for (let step = 1; step <= steps; step += 1) {
+        const progress = step / steps;
+        trail.unshift({
+          x: fromX + (toX - fromX) * progress,
+          y: fromY + (toY - fromY) * progress,
+        });
+      }
+
+      let length = 0;
+      for (let index = 1; index < trail.length; index += 1) {
+        const newer = trail[index - 1];
+        const older = trail[index];
+        const segment = Math.hypot(older.x - newer.x, older.y - newer.y);
+        if (length + segment > 190) {
+          const ratio = (190 - length) / segment;
+          trail[index] = {
+            x: newer.x + (older.x - newer.x) * ratio,
+            y: newer.y + (older.y - newer.y) * ratio,
+          };
+          trail.length = index + 1;
+          return;
+        }
+        length += segment;
+      }
+    };
+
+    const makeEdge = (points) => {
+      if (points.length < 2) return "";
+      let edge = `M ${points[0].x} ${points[0].y}`;
+      for (let index = 1; index < points.length - 1; index += 1) {
+        const current = points[index];
+        const next = points[index + 1];
+        edge += ` Q ${current.x} ${current.y} ${(current.x + next.x) / 2} ${(current.y + next.y) / 2}`;
+      }
+      const last = points[points.length - 1];
+      return `${edge} L ${last.x} ${last.y}`;
+    };
+
+    const drawTrail = () => {
+      if (trail.length < 2) {
+        trailPath.setAttribute("d", "");
+        return;
+      }
+
+      const left = [];
+      const right = [];
+      const lengths = [0];
+      let totalLength = 0;
+      for (let index = 1; index < trail.length; index += 1) {
+        totalLength += Math.hypot(
+          trail[index].x - trail[index - 1].x,
+          trail[index].y - trail[index - 1].y,
+        );
+        lengths.push(totalLength);
+      }
+
+      trail.forEach((point, index) => {
+        const previous = trail[Math.max(index - 1, 0)];
+        const next = trail[Math.min(index + 1, trail.length - 1)];
+        const tangentX = next.x - previous.x;
+        const tangentY = next.y - previous.y;
+        const tangentLength = Math.hypot(tangentX, tangentY) || 1;
+        const progress = lengths[index] / Math.max(totalLength, 1);
+        const halfWidth = 0.08 + 1.72 * Math.pow(Math.max(0, 1 - progress), 0.8);
+        const normalX = -tangentY / tangentLength;
+        const normalY = tangentX / tangentLength;
+        left.push({ x: point.x + normalX * halfWidth, y: point.y + normalY * halfWidth });
+        right.push({ x: point.x - normalX * halfWidth, y: point.y - normalY * halfWidth });
+      });
+
+      let shape = makeEdge(left);
+      const rightEnd = right[right.length - 1];
+      shape += ` L ${rightEnd.x} ${rightEnd.y}`;
+      for (let index = right.length - 2; index > 0; index -= 1) {
+        const current = right[index];
+        const previous = right[index - 1];
+        shape += ` Q ${current.x} ${current.y} ${(current.x + previous.x) / 2} ${(current.y + previous.y) / 2}`;
+      }
+      shape += ` L ${right[0].x} ${right[0].y} Z`;
+      trailPath.setAttribute("d", shape);
+      trailGradient.setAttribute("x1", `${pointerX}`);
+      trailGradient.setAttribute("y1", `${pointerY}`);
+      trailGradient.setAttribute("x2", `${trail[trail.length - 1].x}`);
+      trailGradient.setAttribute("y2", `${trail[trail.length - 1].y}`);
+    };
+
     const draw = () => {
       frame = null;
       if (!enabled || !visible) return;
-
       ringX += (ringTargetX - ringX) * 0.18;
       ringY += (ringTargetY - ringY) * 0.18;
       ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+      drawTrail();
 
-      let remaining = Math.hypot(ringTargetX - ringX, ringTargetY - ringY);
-      trail.forEach((particle, index) => {
-        const leader = index === 0 ? { x: pointerX, y: pointerY } : trail[index - 1];
-        particle.x += (leader.x - particle.x) * (0.38 - index * 0.035);
-        particle.y += (leader.y - particle.y) * (0.38 - index * 0.035);
-        particles[index]?.style.setProperty(
-          "transform",
-          `translate3d(${particle.x}px, ${particle.y}px, 0) translate(-50%, -50%)`,
-        );
-        remaining = Math.max(remaining, Math.hypot(leader.x - particle.x, leader.y - particle.y));
-      });
-
-      if (remaining > 0.18) frame = requestAnimationFrame(draw);
-      else {
+      if (Math.hypot(ringTargetX - ringX, ringTargetY - ringY) > 0.18) {
+        frame = requestAnimationFrame(draw);
+      } else {
         ringX = ringTargetX;
         ringY = ringTargetY;
         ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
@@ -117,10 +200,15 @@ export default function CustomCursor() {
 
     const handlePointerMove = (event) => {
       if (!enabled || event.pointerType === "touch") return;
+      const previousX = pointerX;
+      const previousY = pointerY;
+      const hadPointer = hasPointer;
       visible = true;
       pointerX = event.clientX;
       pointerY = event.clientY;
-      pointer.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
+      crosshair.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
+      if (hadPointer) addTrailSegment(previousX, previousY, pointerX, pointerY);
+      else trail.splice(0, trail.length, { x: pointerX, y: pointerY });
       updateHover(event.target);
 
       ringTargetX = pointerX;
@@ -134,17 +222,12 @@ export default function CustomCursor() {
       if (!hasPointer) {
         ringX = ringTargetX;
         ringY = ringTargetY;
-        trail.forEach((particle) => {
-          particle.x = pointerX;
-          particle.y = pointerY;
-        });
         hasPointer = true;
       }
 
       cursor.classList.add("is-visible", "is-trailing");
-      root.classList.add("has-premium-cursor");
       if (trailTimer !== null) window.clearTimeout(trailTimer);
-      trailTimer = window.setTimeout(() => cursor.classList.remove("is-trailing"), 150);
+      trailTimer = window.setTimeout(() => cursor.classList.remove("is-trailing"), 80);
       scheduleDraw();
     };
 
@@ -152,7 +235,6 @@ export default function CustomCursor() {
       if (!enabled || event.relatedTarget) return;
       visible = false;
       clearState();
-      root.classList.remove("has-premium-cursor");
     };
 
     const handlePointerDown = (event) => {
@@ -167,7 +249,6 @@ export default function CustomCursor() {
     const handleBlur = () => {
       visible = false;
       clearState();
-      root.classList.remove("has-premium-cursor");
     };
 
     setEnabled();
@@ -193,19 +274,32 @@ export default function CustomCursor() {
 
   return (
     <div className="premium-cursor" ref={cursorRef} aria-hidden="true">
-      <span className="premium-cursor__pointer" ref={pointerRef}>
-        <svg viewBox="0 0 18 22" focusable="false">
-          <path d="M1.4 1.2v16.4l4.1-4.1 3.1 7 3.1-1.4-3.2-6.9h6.2L1.4 1.2Z" />
-        </svg>
-        <i />
-      </span>
-      {Array.from({ length: 4 }, (_, index) => (
-        <span
-          className={`premium-cursor__particle premium-cursor__particle--${index + 1}`}
-          key={index}
-          ref={(element) => { particlesRef.current[index] = element; }}
+      <span className="premium-cursor__crosshair" ref={crosshairRef} />
+      <svg className="premium-cursor__trail" aria-hidden="true">
+        <defs>
+          <linearGradient
+            id="premium-cursor-trail-gradient"
+            ref={trailGradientRef}
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#FFD2B5" stopOpacity="0.92" />
+            <stop offset="52%" stopColor="#DDA47E" stopOpacity="0.72" />
+            <stop offset="100%" stopColor="#DDA47E" stopOpacity="0" />
+          </linearGradient>
+          <filter id="premium-cursor-trail-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.2" result="softGlow" />
+            <feMerge>
+              <feMergeNode in="softGlow" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <path
+          ref={trailPathRef}
+          fill="url(#premium-cursor-trail-gradient)"
+          filter="url(#premium-cursor-trail-glow)"
         />
-      ))}
+      </svg>
       <span className="premium-cursor__ring" ref={ringRef}>
         <span className="premium-cursor__link"><FiLink2 /></span>
         <span className="premium-cursor__view">VIEW <FiArrowUpRight /></span>
