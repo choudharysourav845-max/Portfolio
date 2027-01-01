@@ -1,28 +1,33 @@
 import { useEffect, useRef } from "react";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiArrowUpRight, FiLink2, FiMove } from "react-icons/fi";
 import "./CustomCursor.css";
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 export default function CustomCursor() {
   const cursorRef = useRef(null);
-  const dotRef = useRef(null);
+  const pointerRef = useRef(null);
   const ringRef = useRef(null);
   const rippleRef = useRef(null);
+  const particlesRef = useRef([]);
 
   useEffect(() => {
     const cursor = cursorRef.current;
-    const dot = dotRef.current;
+    const pointer = pointerRef.current;
     const ring = ringRef.current;
     const ripple = rippleRef.current;
-    if (!cursor || !dot || !ring || !ripple) return undefined;
+    const particles = particlesRef.current;
+    if (!cursor || !pointer || !ring || !ripple) return undefined;
 
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const root = document.documentElement;
+    const trail = particles.map(() => ({ x: 0, y: 0 }));
     let enabled = false;
     let visible = false;
+    let hasPointer = false;
     let frame = null;
+    let trailTimer = null;
     let pointerX = 0;
     let pointerY = 0;
     let ringX = 0;
@@ -32,8 +37,17 @@ export default function CustomCursor() {
     let hoverTarget = null;
 
     const clearState = () => {
-      cursor.classList.remove("is-visible", "is-interactive", "is-project");
+      cursor.classList.remove(
+        "is-visible",
+        "is-button",
+        "is-link",
+        "is-project",
+        "is-drag",
+        "is-trailing",
+      );
       hoverTarget = null;
+      if (trailTimer !== null) window.clearTimeout(trailTimer);
+      trailTimer = null;
     };
 
     const setEnabled = () => {
@@ -41,6 +55,7 @@ export default function CustomCursor() {
       root.classList.toggle("has-premium-cursor", enabled);
       if (!enabled) {
         visible = false;
+        hasPointer = false;
         clearState();
         if (frame !== null) cancelAnimationFrame(frame);
         frame = null;
@@ -49,7 +64,14 @@ export default function CustomCursor() {
 
     const getTarget = (target) => {
       if (!(target instanceof Element)) return null;
-      return target.closest(".luxury-project-card, a, button, [role='button']");
+      const project = target.closest(".luxury-project-card");
+      if (project) return { element: project, type: "project" };
+      const drag = target.closest("[draggable='true'], [data-cursor-drag]");
+      if (drag) return { element: drag, type: "drag" };
+      const button = target.closest("button, [role='button']");
+      if (button) return { element: button, type: "button" };
+      const link = target.closest("a");
+      return link ? { element: link, type: "link" } : null;
     };
 
     const draw = () => {
@@ -60,9 +82,20 @@ export default function CustomCursor() {
       ringY += (ringTargetY - ringY) * 0.18;
       ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
 
-      if (Math.hypot(ringTargetX - ringX, ringTargetY - ringY) > 0.18) {
-        frame = requestAnimationFrame(draw);
-      } else {
+      let remaining = Math.hypot(ringTargetX - ringX, ringTargetY - ringY);
+      trail.forEach((particle, index) => {
+        const leader = index === 0 ? { x: pointerX, y: pointerY } : trail[index - 1];
+        particle.x += (leader.x - particle.x) * (0.38 - index * 0.035);
+        particle.y += (leader.y - particle.y) * (0.38 - index * 0.035);
+        particles[index]?.style.setProperty(
+          "transform",
+          `translate3d(${particle.x}px, ${particle.y}px, 0) translate(-50%, -50%)`,
+        );
+        remaining = Math.max(remaining, Math.hypot(leader.x - particle.x, leader.y - particle.y));
+      });
+
+      if (remaining > 0.18) frame = requestAnimationFrame(draw);
+      else {
         ringX = ringTargetX;
         ringY = ringTargetY;
         ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
@@ -75,9 +108,11 @@ export default function CustomCursor() {
 
     const updateHover = (target) => {
       hoverTarget = getTarget(target);
-      const isProject = Boolean(hoverTarget?.matches(".luxury-project-card"));
-      cursor.classList.toggle("is-interactive", Boolean(hoverTarget));
-      cursor.classList.toggle("is-project", isProject);
+      const type = hoverTarget?.type;
+      cursor.classList.toggle("is-button", type === "button");
+      cursor.classList.toggle("is-link", type === "link");
+      cursor.classList.toggle("is-project", type === "project");
+      cursor.classList.toggle("is-drag", type === "drag");
     };
 
     const handlePointerMove = (event) => {
@@ -85,19 +120,30 @@ export default function CustomCursor() {
       visible = true;
       pointerX = event.clientX;
       pointerY = event.clientY;
-
-      dot.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
+      pointer.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
       updateHover(event.target);
 
       ringTargetX = pointerX;
       ringTargetY = pointerY;
-      if (hoverTarget && !hoverTarget.matches(".luxury-project-card")) {
-        const bounds = hoverTarget.getBoundingClientRect();
+      if (hoverTarget && ["button", "link"].includes(hoverTarget.type)) {
+        const bounds = hoverTarget.element.getBoundingClientRect();
         ringTargetX += clamp((bounds.left + bounds.width / 2 - pointerX) * 0.12, -5, 5);
         ringTargetY += clamp((bounds.top + bounds.height / 2 - pointerY) * 0.12, -5, 5);
       }
 
-      cursor.classList.add("is-visible");
+      if (!hasPointer) {
+        ringX = ringTargetX;
+        ringY = ringTargetY;
+        trail.forEach((particle) => {
+          particle.x = pointerX;
+          particle.y = pointerY;
+        });
+        hasPointer = true;
+      }
+
+      cursor.classList.add("is-visible", "is-trailing");
+      if (trailTimer !== null) window.clearTimeout(trailTimer);
+      trailTimer = window.setTimeout(() => cursor.classList.remove("is-trailing"), 150);
       scheduleDraw();
     };
 
@@ -136,6 +182,7 @@ export default function CustomCursor() {
       document.removeEventListener("pointerout", handlePointerOut);
       document.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("blur", handleBlur);
+      if (trailTimer !== null) window.clearTimeout(trailTimer);
       if (frame !== null) cancelAnimationFrame(frame);
       root.classList.remove("has-premium-cursor");
     };
@@ -143,11 +190,23 @@ export default function CustomCursor() {
 
   return (
     <div className="premium-cursor" ref={cursorRef} aria-hidden="true">
-      <span className="premium-cursor__dot" ref={dotRef} />
+      <span className="premium-cursor__pointer" ref={pointerRef}>
+        <svg viewBox="0 0 18 22" focusable="false">
+          <path d="M1.4 1.2v16.4l4.1-4.1 3.1 7 3.1-1.4-3.2-6.9h6.2L1.4 1.2Z" />
+        </svg>
+        <i />
+      </span>
+      {Array.from({ length: 4 }, (_, index) => (
+        <span
+          className={`premium-cursor__particle premium-cursor__particle--${index + 1}`}
+          key={index}
+          ref={(element) => { particlesRef.current[index] = element; }}
+        />
+      ))}
       <span className="premium-cursor__ring" ref={ringRef}>
-        <span className="premium-cursor__view">
-          VIEW <FiArrowUpRight />
-        </span>
+        <span className="premium-cursor__link"><FiLink2 /></span>
+        <span className="premium-cursor__view">VIEW <FiArrowUpRight /></span>
+        <span className="premium-cursor__drag"><FiMove /></span>
       </span>
       <span className="premium-cursor__ripple" ref={rippleRef} />
     </div>
