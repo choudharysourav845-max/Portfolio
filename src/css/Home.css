@@ -340,8 +340,8 @@ a {
 
     grid-template-columns:
         minmax(0, 33fr)
-        minmax(0, 32fr)
-        minmax(0, 35fr);
+        minmax(0, 36fr)
+        minmax(0, 31fr);
 
     align-items: center;
     width: 100%;
@@ -610,8 +610,8 @@ a {
     position: absolute;
     top: 75px;
     bottom: 35px;
-    left: 2%;
-    width: 96%;
+    left: 0;
+    width: 100%;
     z-index: 1;
 
     overflow: hidden;
@@ -682,7 +682,7 @@ a {
     position: absolute;
     top: 47%;
     left: 52%;
-    width: 90%;
+    width: 94%;
     aspect-ratio: 1;
 
     border: 1px solid #d89d7640;
@@ -740,7 +740,7 @@ a {
 
 .luxury-image-wrapper {
     position: absolute;
-    inset: 0;
+    inset: 0 -2%;
     z-index: 3;
     pointer-events: none;
 }
@@ -750,7 +750,7 @@ a {
     bottom: 0;
     left: 50%;
 
-    width: 94%;
+    width: 100%;
     height: 96%;
 
     object-fit: contain;
@@ -805,7 +805,7 @@ a {
     position: relative;
     z-index: 10;
     padding: 15px 22px 15px 20px;
-    container-type: inline-size;
+    min-height: 0;
 }
 
 .luxury-projects-heading {
@@ -833,7 +833,7 @@ a {
 
 .luxury-project-marquee {
     position: relative;
-    height: clamp(280px, calc(110cqi + 125px), 1100px);
+    height: clamp(280px, calc(100svh - 313px), 515px);
     overflow: hidden;
     scrollbar-width: none;
 
@@ -893,8 +893,8 @@ a {
     align-items: center;
     gap: 16px;
 
-    min-height: 0;
-    padding: 10px 12px;
+    min-height: 115px;
+    padding: 9px 12px;
 
     border: 1px solid rgba(216, 157, 118, 0.16);
     border-radius: 14px;
@@ -930,13 +930,12 @@ a {
 
 .luxury-project-image {
     display: block;
-    width: 44%;
-    height: auto;
-    flex: 0 0 44%;
+    width: 155px;
+    height: 95px;
+    flex: 0 0 155px;
     flex-shrink: 0;
     border: 1px solid rgba(216, 157, 118, 0.2);
     border-radius: 8px;
-    aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top center;
 }
@@ -1244,7 +1243,7 @@ a {
     }
 
     .luxury-project-card {
-        padding: 12px;
+        padding: 8px 12px;
         gap: 16px;
     }
 
@@ -1278,6 +1277,17 @@ a {
     .luxury-projects {
         padding-left: 10px;
         padding-right: 15px;
+    }
+
+    .luxury-project-card {
+        min-height: 110px;
+    }
+
+    .luxury-project-image {
+        width: clamp(120px, 13vw, 155px);
+        height: auto;
+        flex-basis: clamp(120px, 13vw, 155px);
+        aspect-ratio: 16 / 10;
     }
 
     .luxury-expertise-item svg {
@@ -1361,6 +1371,14 @@ a {
 
     .luxury-project-card {
         min-width: 300px;
+        min-height: 110px;
+        padding: 9px 12px;
+    }
+
+    .luxury-project-image {
+        width: 120px;
+        height: 75px;
+        flex-basis: 120px;
     }
 
     .luxury-slider-indicator {
@@ -1511,6 +1529,12 @@ a {
 
     .luxury-project-card {
         min-width: min(300px, 86vw);
+    }
+
+    .luxury-project-image {
+        width: 100px;
+        height: 63px;
+        flex-basis: 100px;
     }
 
     .luxury-spotlight {
