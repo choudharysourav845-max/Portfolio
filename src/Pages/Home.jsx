@@ -684,6 +684,7 @@ export default function Hero() {
                       key={project.id}
                       href={project.link}
                       className="luxury-project-card"
+                      aria-label={`${project.title}, ${project.category}`}
                       tabIndex={
                         group === 1 ? -1 : undefined
                       }
@@ -692,19 +693,19 @@ export default function Hero() {
                         <img
                           className="luxury-project-image"
                           src={project.image}
-                          alt={`${project.title} project preview`}
+                          alt=""
                         />
                       </span>
 
-                      <div className="luxury-project-info">
-                        <h3>{project.title}</h3>
-                        <p>{project.category}</p>
-                      </div>
-
-                      <span className="luxury-project-arrow">
-                        <span className="luxury-arrow-swap" aria-hidden="true">
-                          <FiArrowUpRight />
-                          <FiArrowUpRight />
+                      <span className="luxury-project-overlay" aria-hidden="true">
+                        <span className="luxury-project-title">
+                          {project.title}
+                        </span>
+                        <span className="luxury-project-arrow">
+                          <span className="luxury-arrow-swap">
+                            <FiArrowUpRight />
+                            <FiArrowUpRight />
+                          </span>
                         </span>
                       </span>
                     </a>
