@@ -1,0 +1,1621 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* ============================
+   GLOBAL CSS
+============================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #0b0b0b;
+    font-family: "Manrope", sans-serif;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.luxury-hero {
+    --black: #0b0b0b;
+    --dark-brown: #211916;
+    --warm-brown: #543b2e;
+    --accent: #d89d76;
+    --accent-light: #edba98;
+    --surface: #15120f;
+    --white: #f5f1ed;
+    --muted: #c0b6ae;
+
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 18px;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--black);
+    color: var(--white);
+}
+
+/* ============================
+   ANIMATED BACKGROUND
+============================ */
+
+.luxury-background {
+    position: absolute;
+    inset: 0;
+    z-index: -5;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 62% 55%,
+            #694a388a 0%,
+            transparent 57%
+        ),
+        radial-gradient(
+            ellipse at 95% 100%,
+            #543b2e50,
+            transparent 45%
+        ),
+        linear-gradient(
+            120deg,
+            #0b0b0b 10%,
+            #291e19 55%,
+            #0b0b0b 100%
+        );
+}
+
+/* Mouse Following Gradient */
+
+.luxury-spotlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(850px, 84vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -4;
+    will-change: transform;
+
+    background: radial-gradient(
+        circle,
+        rgba(216, 157, 118, 0.18) 0%,
+        rgba(84, 59, 46, 0.18) 30%,
+        transparent 68%
+    );
+
+    transform:
+        translate(65vw, 45vh)
+        translate(-50%, -50%);
+}
+
+/* Ambient Lighting */
+
+.luxury-ambient {
+    position: absolute;
+    top: -25%;
+    right: 5%;
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    background: #543b2e;
+    filter: blur(170px);
+    opacity: 0.18;
+    z-index: -3;
+    pointer-events: none;
+
+    animation: luxuryAmbient 14s ease-in-out infinite alternate;
+}
+
+@keyframes luxuryAmbient {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(-180px, 160px);
+    }
+}
+
+/* Grain Texture */
+
+.luxury-noise {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.075;
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.3' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Background Waves */
+
+.luxury-waves {
+    position: absolute;
+    bottom: -30px;
+    left: -5%;
+    width: 110%;
+    height: 260px;
+    pointer-events: none;
+    z-index: -2;
+    opacity: 0.44;
+
+    animation: luxuryWave 12s ease-in-out infinite alternate;
+}
+
+.luxury-waves svg {
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes luxuryWave {
+    from {
+        transform: translateX(-2%) translateY(10px);
+    }
+
+    to {
+        transform: translateX(2%) translateY(-15px);
+    }
+}
+
+/* ============================
+   NAVBAR
+============================ */
+
+.luxury-navbar {
+    position: relative;
+    z-index: 50;
+    width: calc(100% - 48px);
+    max-width: none;
+    height: 90px;
+    margin: 18px auto 0;
+    padding: 0 clamp(24px, 2.5vw, 48px);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+
+    border: 1px solid rgba(216, 157, 118, 0.12);
+    border-radius: 60px;
+
+    background: rgba(11, 11, 11, 0.55);
+    backdrop-filter: blur(18px);
+}
+
+.luxury-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+    flex: 0 0 auto;
+    width: 150px;
+    height: 74px;
+    text-decoration: none;
+}
+
+.luxury-logo-mark {
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    aspect-ratio: 2.48 / 1;
+    overflow: hidden;
+}
+
+.luxury-logo img {
+    display: block;
+    position: absolute;
+    top: 66.2%;
+    left: 50%;
+    width: 177%;
+    max-width: none;
+    height: auto;
+    transform: translate(-50%, -50%);
+}
+
+.luxury-logo-subtitle {
+    display: block;
+    color: #eee8e2;
+    font-size: 8px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 1.45px;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.luxury-nav {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    gap: 35px;
+}
+
+.luxury-nav a {
+    position: relative;
+    padding: 12px 0;
+    color: #d5ceca;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.luxury-nav a.active,
+.luxury-nav a:hover {
+    color: var(--accent);
+}
+
+.luxury-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+
+    transition: width 0.3s ease;
+}
+
+.luxury-nav a:hover::after,
+.luxury-nav a.active::after {
+    width: 100%;
+}
+
+/* Navbar Button */
+
+.luxury-nav-button {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 10px;
+
+    min-height: 44px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: 1px solid var(--accent);
+
+    background: var(--accent);
+    color: var(--black);
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        color 220ms ease;
+}
+
+.luxury-nav-button:hover {
+    background: transparent;
+    color: var(--accent);
+}
+
+.luxury-nav-button svg,
+.luxury-primary-button svg,
+.luxury-outline-button svg,
+.luxury-scroll svg {
+    transition: transform 220ms ease;
+}
+
+.luxury-nav-button:hover svg,
+.luxury-primary-button:hover svg,
+.luxury-outline-button:hover svg {
+    transform: translate(2px, -2px);
+}
+
+.luxury-menu-toggle {
+    display: none;
+    padding: 5px;
+    border: 0;
+    background: transparent;
+    color: var(--white);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* ============================
+   MAIN HERO LAYOUT
+============================ */
+
+.luxury-layout {
+    position: relative;
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 35fr)
+        minmax(0, 37fr)
+        minmax(0, 28fr);
+
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    min-height: min(650px, calc(100svh - 198px));
+    margin: 0;
+    padding-inline: clamp(24px, 2.5vw, 48px);
+    flex: 1;
+}
+
+.luxury-layout > * {
+    min-width: 0;
+}
+
+/* ============================
+   LEFT CONTENT
+============================ */
+
+.luxury-content {
+    position: relative;
+    z-index: 10;
+    padding: 65px 0;
+
+    animation: luxuryReveal 1s ease both;
+}
+
+@keyframes luxuryReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Developer Tag */
+
+.luxury-tag {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 11px 15px;
+    border: 1px solid #d89d7640;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        120deg,
+        #543b2e45,
+        #21191625
+    );
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.luxury-tag svg {
+    font-size: 20px;
+    color: var(--accent);
+}
+
+.luxury-tag-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* Main Heading */
+
+.luxury-content h1 {
+    margin: 28px 0 18px;
+
+    font-size: clamp(42px, 4.3vw, 80px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    color: var(--white);
+}
+
+.luxury-content h1 span {
+    display: inline-block;
+    color: var(--accent-light);
+}
+
+.luxury-heading-line {
+    width: 65%;
+    height: 2px;
+    margin-bottom: 24px;
+
+    background: linear-gradient(
+        90deg,
+        var(--accent),
+        #543b2e,
+        transparent
+    );
+}
+
+/* Description */
+
+.luxury-description {
+    max-width: 430px;
+    margin: 0 0 32px;
+
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.75;
+    font-weight: 500;
+}
+
+/* ============================
+   HERO BUTTONS
+============================ */
+
+.luxury-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.luxury-primary-button,
+.luxury-outline-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 44px;
+    padding: 15px 23px;
+    border: 1px solid var(--accent);
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition:
+        background-color 220ms ease,
+        color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.luxury-primary-button {
+    background: var(--accent);
+    color: var(--black);
+
+    box-shadow: 0 5px 22px #d89d761a;
+}
+
+.luxury-primary-button:hover {
+    background: var(--accent-light);
+    box-shadow: 0 5px 24px #d89d7624;
+}
+
+.luxury-outline-button {
+    background: transparent;
+    color: var(--white);
+}
+
+.luxury-outline-button:hover {
+    background: var(--accent);
+    color: var(--black);
+}
+
+.luxury-buttons svg {
+    font-size: 17px;
+}
+
+/* ============================
+   EXPERTISE
+============================ */
+
+.luxury-expertise {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 42px;
+}
+
+.luxury-expertise-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.luxury-expertise-item:not(:last-child) {
+    padding-right: 20px;
+    border-right: 1px solid #d89d7625;
+}
+
+.luxury-expertise-item svg {
+    color: var(--accent);
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.luxury-expertise-item strong {
+    display: block;
+    color: var(--white);
+    font-size: 14px;
+}
+
+.luxury-expertise-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* ============================
+   CENTER IMAGE SECTION
+============================ */
+
+.luxury-visual {
+    position: relative;
+    align-self: stretch;
+    min-height: min(650px, calc(100svh - 198px));
+    isolation: isolate;
+}
+
+/* Technology Heading */
+
+.luxury-tech-heading {
+    position: absolute;
+    top: 35px;
+    left: 3%;
+    z-index: 4;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.luxury-tech-heading span {
+    width: 25px;
+    height: 1px;
+    background: var(--accent);
+}
+
+.luxury-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ============================
+   TECHNOLOGY MARQUEE
+============================ */
+
+.luxury-tech-marquee {
+    position: absolute;
+    top: 75px;
+    bottom: 35px;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 14%,
+        black 84%,
+        transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 14%,
+        black 84%,
+        transparent 100%
+    );
+}
+
+.luxury-tech-track {
+    display: flex;
+    flex-direction: column;
+
+    animation: luxuryTechScroll 30s linear infinite;
+}
+
+.luxury-tech-group {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding-bottom: 26px;
+}
+
+.luxury-tech-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    color: rgba(216, 157, 118, 0.52);
+    font-size: clamp(25px, 2.8vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    white-space: nowrap;
+}
+
+.luxury-tech-item svg {
+    font-size: 0.95em;
+    flex-shrink: 0;
+}
+
+@keyframes luxuryTechScroll {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-50%);
+    }
+}
+
+/* ============================
+   CIRCLE BEHIND IMAGE
+============================ */
+
+.luxury-orbit {
+    position: absolute;
+    top: 47%;
+    left: 52%;
+    width: 94%;
+    aspect-ratio: 1;
+
+    border: 1px solid #d89d7640;
+    border-top-color: #d89d7690;
+    border-right-color: #d89d7670;
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    pointer-events: none;
+
+    box-shadow: 12px -8px 50px #d89d7608;
+}
+
+.luxury-orbit-dot {
+    position: absolute;
+    top: 13%;
+    right: 13%;
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--accent);
+
+    box-shadow: 0 0 18px #d89d7680;
+}
+
+/* Portrait Lighting */
+
+.luxury-portrait-glow {
+    position: absolute;
+    left: 55%;
+    bottom: 5%;
+    width: 90%;
+    height: 70%;
+    border-radius: 50%;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        ellipse,
+        #b47b4f45,
+        transparent 68%
+    );
+
+    filter: blur(32px);
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ============================
+   MAIN PORTRAIT
+============================ */
+
+.luxury-image-wrapper {
+    position: absolute;
+    inset: 0 -2% 0 -2%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.luxury-person {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+
+    width: 100%;
+    height: 96%;
+
+    object-fit: contain;
+    object-position: bottom center;
+
+    opacity: 0;
+
+    transform:
+        translateX(-50%)
+        scale(0.97);
+
+    filter:
+        saturate(0.96)
+        drop-shadow(0 0 9px rgba(216, 157, 118, 0.13))
+        drop-shadow(0 0 20px rgba(216, 157, 118, 0.07));
+
+    transition:
+        opacity 0.9s ease,
+        transform 1.4s ease;
+}
+
+.luxury-person.active {
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        scale(1);
+}
+
+.luxury-image-fade {
+    position: absolute;
+    bottom: 0;
+    left: -10%;
+    width: 120%;
+    height: 70px;
+
+    background: linear-gradient(
+        to top,
+        #15100e80,
+        transparent
+    );
+
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* ============================
+   RIGHT PROJECTS SECTION
+============================ */
+
+.luxury-projects {
+    position: relative;
+    z-index: 10;
+    padding: 15px 22px 15px 20px;
+}
+
+.luxury-projects-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.luxury-projects-heading > span:first-child {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    white-space: nowrap;
+}
+
+.luxury-small-line {
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+}
+
+/* Projects Vertical Marquee */
+
+.luxury-project-marquee {
+    position: relative;
+    height: clamp(280px, calc(100svh - 313px), 510px);
+    overflow: hidden;
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 9%,
+        black 91%,
+        transparent
+    );
+}
+
+.luxury-project-track {
+    display: flex;
+    flex-direction: column;
+
+    animation: luxuryProjectScroll 34s linear infinite;
+}
+
+.luxury-project-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 14px;
+}
+
+@keyframes luxuryProjectScroll {
+    from {
+        transform: translateY(-50%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+.luxury-project-marquee:hover .luxury-project-track,
+.luxury-project-marquee:focus-within .luxury-project-track {
+    animation-play-state: paused;
+}
+
+.luxury-hero .is-paused {
+    animation-play-state: paused;
+}
+
+/* ============================
+   PROJECT CARDS
+============================ */
+
+.luxury-project-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 100px;
+    padding: 12px;
+
+    border: 1px solid rgba(216, 157, 118, 0.16);
+    border-radius: 14px;
+
+    background: linear-gradient(
+        125deg,
+        rgba(84, 59, 46, 0.24),
+        rgba(11, 11, 11, 0.65)
+    );
+
+    color: var(--white);
+    text-decoration: none;
+
+    transition:
+        border-color 250ms ease,
+        background 250ms ease,
+        box-shadow 250ms ease;
+}
+
+.luxury-project-card:hover {
+    border-color: #d89d7690;
+
+    background: linear-gradient(
+        125deg,
+        #543b2e65,
+        #211916
+    );
+
+    box-shadow:
+        inset 2px 0 0 var(--accent),
+        inset 0 1px 0 #ffffff0b;
+}
+
+.luxury-project-image {
+    width: 101px;
+    height: 75px;
+    flex: 0 0 101px;
+    border: 1px solid rgba(216, 157, 118, 0.2);
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* Project Information */
+
+.luxury-project-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.luxury-project-info h3 {
+    margin: 0 0 5px;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.luxury-project-info p {
+    margin: 0;
+    color: #cec0b6;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Project Arrow */
+
+.luxury-project-arrow {
+    display: grid;
+    place-items: center;
+
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+
+    border: 1px solid #d89d7630;
+    border-radius: 50%;
+
+    background: #543b2e40;
+    color: var(--accent);
+    font-size: 17px;
+
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        color 220ms ease,
+        transform 220ms ease;
+}
+
+.luxury-project-card:hover .luxury-project-arrow {
+    background: var(--accent);
+    color: var(--black);
+
+    transform: translate(2px, -2px);
+}
+
+/* ============================
+   SLIDER INDICATOR
+============================ */
+
+.luxury-slider-indicator {
+    position: absolute;
+    right: 0;
+    top: 65px;
+    bottom: 55px;
+
+    width: 1px;
+    background: #d89d7625;
+}
+
+.luxury-slider-indicator span {
+    position: absolute;
+    left: -2px;
+    width: 5px;
+    height: 38px;
+
+    border-radius: 10px;
+    background: var(--accent);
+
+    box-shadow: 0 0 12px #d89d7650;
+
+    animation: luxuryIndicator 7s ease-in-out infinite alternate;
+}
+
+@keyframes luxuryIndicator {
+    from {
+        top: 0;
+    }
+
+    to {
+        top: calc(100% - 38px);
+    }
+}
+
+/* Pause Motion Button */
+
+.luxury-pause-button {
+    display: grid;
+    place-items: center;
+    margin: 10px 0 0 auto;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    border: 1px solid #d89d7630;
+    border-radius: 50%;
+    background: rgba(84, 59, 46, 0.22);
+
+    color: var(--muted);
+    font-size: 16px;
+    cursor: pointer;
+
+    transition:
+        color 220ms ease,
+        border-color 220ms ease,
+        background-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.luxury-pause-button:hover {
+    color: var(--accent);
+    border-color: #d89d7670;
+    background: rgba(84, 59, 46, 0.38);
+    box-shadow: 0 0 16px rgba(216, 157, 118, 0.1);
+}
+
+/* ============================
+   BOTTOM BAR
+============================ */
+
+.luxury-bottom {
+    position: relative;
+    z-index: 15;
+
+    width: calc(100% - 48px);
+    max-width: none;
+    min-height: 72px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 2.5vw, 48px);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border: 1px solid rgba(216, 157, 118, 0.14);
+    border-radius: 18px;
+
+    background: var(--surface);
+
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.55px;
+}
+
+.luxury-bottom::before {
+    position: absolute;
+    top: -1px;
+    left: 8%;
+    width: 84%;
+    height: 1px;
+    content: "";
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(216, 157, 118, 0.42),
+        transparent
+    );
+}
+
+/* Available For Work */
+
+.luxury-availability {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.luxury-availability span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+
+    background: #65B891;
+
+    box-shadow: 0 0 8px rgba(101, 184, 145, 0.22);
+
+    animation: luxuryPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes luxuryPulse {
+    50% {
+        opacity: 0.68;
+        box-shadow: 0 0 10px rgba(101, 184, 145, 0.28);
+    }
+}
+
+/* Scroll To Explore */
+
+.luxury-scroll {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 15px;
+
+    border: 1px solid rgba(216, 157, 118, 0.2);
+    border-radius: 999px;
+
+    background: rgba(216, 157, 118, 0.055);
+
+    color: var(--accent);
+    text-decoration: none;
+
+    transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+.luxury-scroll:hover {
+    transform: translateY(-1px);
+
+    border-color: rgba(216, 157, 118, 0.42);
+
+    background: rgba(216, 157, 118, 0.11);
+}
+
+.luxury-scroll svg {
+    font-size: 17px;
+
+    animation: luxuryScrollArrow 1.8s infinite;
+}
+
+@keyframes luxuryScrollArrow {
+    50% {
+        transform: translateY(5px);
+    }
+}
+
+/* ============================
+   PAUSE & ACCESSIBILITY
+============================ */
+
+.luxury-hero.motion-paused *,
+.luxury-hero.motion-paused *::before,
+.luxury-hero.motion-paused *::after {
+    animation-play-state: paused;
+}
+
+.luxury-hero.motion-paused .luxury-content {
+    animation: none;
+}
+
+.luxury-hero.motion-paused .luxury-project-marquee,
+.luxury-project-marquee:has(:focus-visible) {
+    overflow-y: auto;
+    mask-image: none;
+
+    scrollbar-width: thin;
+    scrollbar-color: #855d43 transparent;
+}
+
+.luxury-hero.motion-paused .luxury-project-track,
+.luxury-project-marquee:has(:focus-visible) .luxury-project-track {
+    animation: none;
+    transform: none;
+}
+
+.luxury-hero.motion-paused .luxury-project-group[aria-hidden="true"],
+.luxury-project-marquee:has(:focus-visible) .luxury-project-group[aria-hidden="true"] {
+    display: none;
+}
+
+.luxury-hero a:focus-visible,
+.luxury-hero button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+.luxury-project-card:focus-visible {
+    outline-offset: -3px;
+    border-color: var(--accent);
+}
+
+/* ============================
+   LAPTOP RESPONSIVE
+============================ */
+
+@media (max-width: 1400px) {
+
+    .luxury-content h1 {
+        font-size: clamp(39px, 4.25vw, 68px);
+    }
+
+    .luxury-expertise {
+        gap: 12px;
+    }
+
+    .luxury-expertise-item:not(:last-child) {
+        padding-right: 12px;
+    }
+
+    .luxury-project-card {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .luxury-project-info h3 {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 1200px) {
+
+    .luxury-layout {
+        min-height: min(600px, calc(100svh - 198px));
+    }
+
+    .luxury-visual {
+        min-height: min(600px, calc(100svh - 198px));
+    }
+
+    .luxury-nav {
+        gap: 24px;
+    }
+
+    .luxury-content {
+        padding-left: 0;
+    }
+
+    .luxury-description {
+        font-size: 14px;
+    }
+
+    .luxury-projects {
+        padding-left: 10px;
+        padding-right: 15px;
+    }
+
+    .luxury-project-marquee {
+        height: clamp(280px, calc(100svh - 313px), 470px);
+    }
+
+    .luxury-expertise-item svg {
+        font-size: 20px;
+    }
+
+    .luxury-expertise-item strong {
+        font-size: 12px;
+    }
+}
+
+/* ============================
+   TABLET RESPONSIVE
+============================ */
+
+@media (max-width: 991px) {
+
+    .luxury-navbar {
+        height: 80px;
+    }
+
+    .luxury-logo {
+        width: 125px;
+    }
+
+    .luxury-logo-subtitle {
+        font-size: 7px;
+        letter-spacing: 1.2px;
+    }
+
+    .luxury-layout {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .luxury-visual {
+        min-height: min(560px, calc(100svh - 198px));
+    }
+
+    .luxury-content h1 {
+        font-size: clamp(40px, 5.5vw, 64px);
+    }
+
+    .luxury-nav {
+        gap: 20px;
+    }
+
+    .luxury-nav-button {
+        display: none;
+    }
+
+    .luxury-projects {
+        grid-column: 1 / -1;
+        padding: 30px 0;
+    }
+
+    .luxury-project-marquee {
+        height: auto;
+
+        mask-image: linear-gradient(
+            to right,
+            transparent,
+            black 7%,
+            black 93%,
+            transparent
+        );
+    }
+
+    .luxury-project-track {
+        width: max-content;
+        flex-direction: row;
+
+        animation: luxuryHorizontal 34s linear infinite;
+    }
+
+    .luxury-project-group {
+        flex-direction: row;
+        padding-bottom: 0;
+        padding-right: 14px;
+    }
+
+    .luxury-project-card {
+        min-width: 260px;
+    }
+
+    .luxury-slider-indicator {
+        display: none;
+    }
+
+    .luxury-hero.motion-paused .luxury-project-marquee,
+    .luxury-project-marquee:has(:focus-visible) {
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+}
+
+@keyframes luxuryHorizontal {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ============================
+   MOBILE RESPONSIVE
+============================ */
+
+@media (max-width: 767px) {
+
+    /* Mobile Navbar */
+
+    .luxury-navbar {
+        width: calc(100% - 32px);
+        height: 70px;
+        margin-top: 12px;
+        padding: 0 16px;
+        border-radius: 18px;
+    }
+
+    .luxury-logo {
+        width: 110px;
+        height: 58px;
+    }
+
+    .luxury-logo-subtitle {
+        font-size: 6px;
+        letter-spacing: 1px;
+    }
+
+    .luxury-menu-toggle {
+        display: block;
+        justify-self: end;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .luxury-nav {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+
+        padding: 22px;
+        border: 1px solid #d89d7620;
+        border-radius: 18px;
+
+        background: #211916;
+    }
+
+    .luxury-nav.is-open {
+        display: flex;
+    }
+
+    .luxury-nav a {
+        width: 100%;
+    }
+
+    /* Mobile Main Content */
+
+    .luxury-layout {
+        width: 100%;
+        padding-inline: 16px;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .luxury-content {
+        padding: 42px 0 25px;
+    }
+
+    .luxury-content h1 {
+        font-size: clamp(40px, 10.5vw, 65px);
+    }
+
+    .luxury-tag {
+        font-size: 10px;
+    }
+
+    .luxury-description {
+        font-size: 15px;
+    }
+
+    .luxury-primary-button,
+    .luxury-outline-button {
+        padding: 13px 17px;
+        font-size: 12px;
+    }
+
+    .luxury-expertise {
+        margin-top: 30px;
+        gap: 15px;
+    }
+
+    /* Mobile Image */
+
+    .luxury-visual {
+        min-height: clamp(390px, 125vw, 540px);
+    }
+
+    .luxury-person {
+        height: 100%;
+    }
+
+    .luxury-orbit {
+        max-width: 390px;
+    }
+
+    .luxury-tech-heading {
+        top: 15px;
+    }
+
+    .luxury-tech-marquee {
+        top: 50px;
+    }
+
+    .luxury-tech-item {
+        font-size: 34px;
+    }
+
+    .luxury-tech-group {
+        gap: 22px;
+        padding-bottom: 22px;
+    }
+
+    .luxury-project-card {
+        min-width: min(270px, 78vw);
+    }
+
+    .luxury-spotlight {
+        display: none;
+    }
+
+    .luxury-waves {
+        height: 180px;
+    }
+
+    /* Mobile Bottom Bar */
+
+    .luxury-bottom {
+        width: calc(100% - 32px);
+        min-height: 66px;
+        margin-bottom: 0;
+        padding: 12px 16px;
+        gap: 12px;
+
+        flex-wrap: wrap;
+
+        border-radius: 15px;
+        letter-spacing: 1px;
+        font-size: 8px;
+    }
+
+    .luxury-scroll {
+        gap: 7px;
+        padding: 9px 11px;
+        white-space: nowrap;
+    }
+
+    .luxury-location {
+        display: none;
+    }
+}
+
+/* ============================
+   SMALL MOBILE
+============================ */
+
+@media (max-width: 380px) {
+
+    .luxury-content h1 {
+        font-size: clamp(32px, 10vw, 39px);
+    }
+
+    .luxury-visual {
+        min-height: 400px;
+    }
+
+    .luxury-expertise-item:not(:last-child) {
+        border-right: none;
+        padding-right: 0;
+    }
+
+    .luxury-tag {
+        gap: 7px;
+    }
+}
+
+/* ============================
+   TOUCH DEVICES
+============================ */
+
+@media (hover: none), (pointer: coarse) {
+
+    .luxury-spotlight {
+        display: none;
+    }
+
+    .luxury-project-card:hover .luxury-project-arrow {
+        transform: none;
+    }
+}
+
+/* ============================
+   REDUCED MOTION
+============================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .luxury-hero *,
+    .luxury-hero *::before,
+    .luxury-hero *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .luxury-spotlight {
+        display: none;
+    }
+
+    .luxury-project-marquee {
+        overflow: auto;
+        mask-image: none;
+
+        scrollbar-width: thin;
+        scrollbar-color: #855d43 transparent;
+    }
+
+    .luxury-project-group[aria-hidden="true"] {
+        display: none;
+    }
+
+    .luxury-pause-button,
+    .luxury-slider-indicator {
+        display: none;
+    }
+}
