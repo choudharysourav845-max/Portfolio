@@ -19,7 +19,7 @@ export default function CustomCursor() {
     const particles = particlesRef.current;
     if (!cursor || !pointer || !ring || !ripple) return undefined;
 
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const finePointer = window.matchMedia("(any-hover: hover) and (any-pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const root = document.documentElement;
     const trail = particles.map(() => ({ x: 0, y: 0 }));
@@ -52,8 +52,8 @@ export default function CustomCursor() {
 
     const setEnabled = () => {
       enabled = finePointer.matches && !reducedMotion.matches;
-      root.classList.toggle("has-premium-cursor", enabled);
       if (!enabled) {
+        root.classList.remove("has-premium-cursor");
         visible = false;
         hasPointer = false;
         clearState();
@@ -142,6 +142,7 @@ export default function CustomCursor() {
       }
 
       cursor.classList.add("is-visible", "is-trailing");
+      root.classList.add("has-premium-cursor");
       if (trailTimer !== null) window.clearTimeout(trailTimer);
       trailTimer = window.setTimeout(() => cursor.classList.remove("is-trailing"), 150);
       scheduleDraw();
@@ -151,6 +152,7 @@ export default function CustomCursor() {
       if (!enabled || event.relatedTarget) return;
       visible = false;
       clearState();
+      root.classList.remove("has-premium-cursor");
     };
 
     const handlePointerDown = (event) => {
@@ -165,6 +167,7 @@ export default function CustomCursor() {
     const handleBlur = () => {
       visible = false;
       clearState();
+      root.classList.remove("has-premium-cursor");
     };
 
     setEnabled();
