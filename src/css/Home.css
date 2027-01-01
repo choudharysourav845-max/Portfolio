@@ -423,33 +423,34 @@ a {
 .luxury-tag {
     display: inline-flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-
-    padding: 11px 15px;
-    border: 1px solid #d89d7640;
-    border-radius: 50px;
-
-    background: linear-gradient(
-        120deg,
-        #543b2e45,
-        #21191625
-    );
-
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.luxury-tag svg {
-    font-size: 20px;
+    gap: 12px;
     color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    animation: luxuryLabelReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.luxury-tag-dot {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
+.luxury-tag::before {
+    width: 32px;
+    height: 1px;
+    flex: 0 0 32px;
+    content: "";
     background: var(--accent);
+}
+
+@keyframes luxuryLabelReveal {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Main Heading */
@@ -1555,10 +1556,6 @@ a {
         font-size: clamp(40px, 10.5vw, 65px);
     }
 
-    .luxury-tag {
-        font-size: 10px;
-    }
-
     .luxury-description {
         font-size: 15px;
     }
@@ -1660,9 +1657,6 @@ a {
         padding-right: 0;
     }
 
-    .luxury-tag {
-        gap: 7px;
-    }
 }
 
 /* ============================

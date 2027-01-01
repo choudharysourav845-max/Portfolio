@@ -484,15 +484,7 @@ export default function Hero() {
         {/* LEFT CONTENT */}
         <div className="luxury-content">
 
-          <div className="luxury-tag">
-            <FiCode />
-
-            <span>Frontend Developer</span>
-
-            <span className="luxury-tag-dot" />
-
-            <span>Creative Coder</span>
-          </div>
+          <div className="luxury-tag">Frontend Developer</div>
 
           <h1>
             Building
